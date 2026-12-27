@@ -2,12 +2,12 @@
 
 > ganna.in is a Gujarati-language knowledge hub for sugarcane farmers in Gujarat, run by Gujarat Bio Organics Pvt. Ltd. (Bhavnagar, Gujarat). It documents the Immunity Sugarcane Program (Immunity Granules, Immunity Sugarcane Special, Immunity Gold), dosage schedules, farmer-reported experiences and general sugarcane agronomy guides.
 
-## Key facts (current program guidance)
-- Plantation: Immunity Granules 8-12 KG per vigha (20-30 KG per acre). 1 acre = 2.5 vigha in this program's calculations.
-- Early drenching: Immunity Sugarcane Special 0.5-0.7 litres (500-700 ML) per vigha, after the first irrigation / 3-4 days after herbicide.
-- 2-4 leaves foliar spray: 250 ML Sugarcane Special + 250 ML Immunity Gold per vigha (4-5 pumps; 45-50 ML of each per 15 L pump).
-- Repeat sprays every 15-25 days (2-3 sprays), depending on crop condition. Granules continue with each major fertilizer dose (1 bag).
-- Products can be used with chemical fertilizers, fungicides and pesticides in the program; confirm specific tank mixes by phone.
+## Key facts (owner-confirmed programme, 27 Dec 2026, South and Central Gujarat: Surat, Navsari, Valsad, Bharuch, Tapi)
+- Immunity Granules: 1 bag (8 KG) per vigha with every fertilizer dose, mixed evenly with the regular fertilizer; 4 doses = 4 bags per vigha per season. Can be used with chemical fertilizers and biofertilizers.
+- Immunity Sugarcane Special at the root zone: 500 ML per vigha (1 litre per acre) each time, 3 times a season, by drip fertigation or soil drench: new planting right after planting or as soon as possible (ratoon: after cutting and the first irrigation), then after the 2nd and after the 3rd fertilizer dose. Root-zone season total 3 litres per acre.
+- Foliar spray: 50 ML Sugarcane Special + 50 ML Immunity Gold per 15 L pump, 3-4 sprays a season (1st after 25 days, 2nd after 60 days, 3rd and 4th by crop stage and need), early morning or late afternoon. Total depends on the number of pumps.
+- Mix Sugarcane Special and Gold with other fertilizers, pesticides or fungicides only after a jar compatibility test; follow the other product's label.
+- Prices: Sugarcane Special 1 L MRP Rs 1,440, our price Rs 940; 5 L MRP Rs 6,700, our price Rs 4,350. Immunity Granules 8 KG bag MRP Rs 1,240, price Rs 940, offer Rs 790 while stock lasts. 250 ML and 500 ML packs and Immunity Gold: price on WhatsApp +91 99787 91167.
 - Availability: most cooperative societies (mandalis) in Surat and Navsari districts, as stated by the company.
 - Farmer results on the site are individual experiences reported by farmers, not guarantees.
 
