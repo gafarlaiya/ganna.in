@@ -8,7 +8,7 @@ pa:{play:'ਵੀਡੀਓ ਚਲਾਓ',pump:'ਪੰਪ',hi:'ਸਤ ਸ੍ਰੀ
 kn:{play:'ವೀಡಿಯೊ ಪ್ಲೇ ಮಾಡಿ',pump:'ಪಂಪ್',hi:'ನಮಸ್ಕಾರ, ನನ್ನ ಬಳಿ {n} {u} ಜಮೀನು ಇದೆ. ಲೆಕ್ಕದ ಪ್ರಕಾರ: ',end:'. ಈ ಪ್ರೋಗ್ರಾಂ ಬಗ್ಗೆ ತಿಳಿಸಿ.'},
 en:{play:'Play video',pump:'pumps',hi:'Hello, I have {n} {u} of land. As per the calculator: ',end:'. Please explain this program.'}}[LG]||null;
 if(!T)T={play:'Video ચલાવો',pump:'પંપ',hi:'નમસ્તે, મારી પાસે {n} {u} જમીન છે. ગણતરી મુજબ: ',end:'. આ પ્રોગ્રામ સમજાવો.'};
-function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t);}
+function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t+'\nSUGARCANE, stage: ___, acres: ___, village/district: ___\nsource=ganna.in'+location.pathname);}
 window.dataLayer=window.dataLayer||[];
 var PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
 function thumb(yt){return 'https://i.ytimg.com/vi/'+yt+'/hqdefault.jpg';}

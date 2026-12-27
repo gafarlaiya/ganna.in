@@ -19,6 +19,18 @@ LANGS = {  # code: (name in its own script, og locale, google font family or Non
 }
 FONTVAR = {'hi': "'Noto Sans Devanagari'", 'mr': "'Noto Sans Devanagari'", 'pa': "'Noto Sans Gurmukhi'", 'kn': "'Noto Sans Kannada'", 'en': "'Plus Jakarta Sans'"}
 SITE = 'https://ganna.in'
+# 27 Dec 2026: ganna.in is the Gujarati sugarcane site; English and Hindi sugarcane pages live on www.gujaratbio.com.
+# For these pages the English and Hindi copies here point their canonical to gujaratbio.com, and hreflang en/hi
+# on the Gujarati page points there too, so the two sites do not compete. PAIR = both sites list each other.
+GBO = 'https://www.gujaratbio.com'
+XMAP = {'/': '/crops/sugarcane', '/sugarcane-program/': '/crops/sugarcane', '/sugarcane-dosage-schedule/': '/crops/sugarcane',
+        '/products/immunity-sugarcane-special/': '/products/immunity-sugarcane-special',
+        '/blog/sugarcane-germination-gap/': '/crop-problems/sugarcane-poor-germination'}
+PAIR = {'/', '/products/immunity-sugarcane-special/', '/blog/sugarcane-germination-gap/'}
+def xurl(code, path): return GBO + ('' if code == 'en' else '/' + code) + XMAP[path]
+def href_of(code, path):
+    if code in ('en', 'hi') and path in XMAP: return xurl(code, path)
+    return f"{SITE}{path if code == 'gu' else '/' + code + path}"
 TR = os.path.join(os.path.dirname(__file__), 'tr')
 
 
@@ -59,7 +71,8 @@ def alternates(path, avail):
     out = ['<!--hreflang-->']
     for code in LANGS:
         if code in avail:
-            out.append(f'<link rel="alternate" hreflang="{code}" href="{SITE}{path if code == "gu" else "/" + code + path}">')
+            if code in ('en', 'hi') and path in XMAP and path not in PAIR: continue
+            out.append(f'<link rel="alternate" hreflang="{code}" href="{href_of(code, path)}">')
     out.append(f'<link rel="alternate" hreflang="x-default" href="{SITE}{path}">')
     return ''.join(out) + '<!--/hreflang-->'
 
@@ -68,7 +81,10 @@ def decorate(h, lang, path, avail):
     """add hreflang + language bar (idempotent)"""
     h = re.sub(r'<!--hreflang-->.*?<!--/hreflang-->', '', h, flags=re.S)
     h = re.sub(r'<!--langbar-->.*?<!--/langbar-->', '', h, flags=re.S)
-    h = re.sub(r'(<link rel="canonical"[^>]*>)', lambda m: m.group(1) + alternates(path, avail), h, count=1)
+    if lang in ('en', 'hi') and path in XMAP:  # canonical copy is on gujaratbio.com: no hreflang block here
+        h = re.sub(r'<link rel="canonical"[^>]*>', f'<link rel="canonical" href="{xurl(lang, path)}">', h, count=1)
+    else:
+        h = re.sub(r'(<link rel="canonical"[^>]*>)', lambda m: m.group(1) + alternates(path, avail), h, count=1)
     h = h.replace('<header class="top">', '<header class="top">' + switcher(lang, path, avail), 1)
     return h
 
@@ -194,9 +210,9 @@ def main():
     meta = {m.group(1): (m.group(2), m.group(3)) for m in re.finditer(r'<loc>https://ganna\.in(/[^<]*)</loc><lastmod>([^<]*)</lastmod><priority>([^<]*)</priority>', old)}
     for p in ps:
         path = url_of(p); lm, pr = meta.get(path, ('2026-11-05', '0.5'))
-        alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{SITE}{path if c == "gu" else "/" + c + path}"/>' for c in LANGS if c in avail)
+        alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{href_of(c, path)}"/>' for c in LANGS if c in avail and not (c in ('en', 'hi') and path in XMAP and path not in PAIR))
         for c in LANGS:
-            if c in avail:
+            if c in avail and not (c in ('en', 'hi') and path in XMAP):
                 sm.append(f'  <url><loc>{SITE}{path if c == "gu" else "/" + c + path}</loc><lastmod>{lm}</lastmod><priority>{pr}</priority>{alts}</url>')
     sm.append('</urlset>')
     open('public/sitemap.xml', 'w', encoding='utf-8').write('\n'.join(sm) + '\n')

@@ -42,7 +42,7 @@ if(document.readyState==='complete')setTimeout(cl,1);else addEventListener('load
 
 <title>શેરડી માટે Immunity Sugarcane Program | ડોઝ શેડ્યૂલ | ganna.in</title>
 <meta name="description" content="ગુજરાતના શેરડી ખેડૂતો માટે Immunity Granules, Sugarcane Special અને Gold નો Plantation થી Repeat Spray સુધીનો program, ડોઝ શેડ્યૂલ, ખેડૂતોના અનુભવ અને ગુજરાતીમાં જ્ઞાન કેન્દ્ર.">
-<link rel="canonical" href="https://ganna.in/"><!--hreflang--><link rel="alternate" hreflang="gu" href="https://ganna.in/"><link rel="alternate" hreflang="hi" href="https://ganna.in/hi/"><link rel="alternate" hreflang="mr" href="https://ganna.in/mr/"><link rel="alternate" hreflang="pa" href="https://ganna.in/pa/"><link rel="alternate" hreflang="kn" href="https://ganna.in/kn/"><link rel="alternate" hreflang="en" href="https://ganna.in/en/"><link rel="alternate" hreflang="x-default" href="https://ganna.in/"><!--/hreflang-->
+<link rel="canonical" href="https://ganna.in/"><!--hreflang--><link rel="alternate" hreflang="gu" href="https://ganna.in/"><link rel="alternate" hreflang="hi" href="https://www.gujaratbio.com/hi/crops/sugarcane"><link rel="alternate" hreflang="mr" href="https://ganna.in/mr/"><link rel="alternate" hreflang="pa" href="https://ganna.in/pa/"><link rel="alternate" hreflang="kn" href="https://ganna.in/kn/"><link rel="alternate" hreflang="en" href="https://www.gujaratbio.com/crops/sugarcane"><link rel="alternate" hreflang="x-default" href="https://ganna.in/"><!--/hreflang-->
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ganna.in/">
@@ -799,13 +799,10 @@ details p{padding:0 20px 18px;color:var(--muted);font-size:15.5px}
       <span class="kicker">🏆 GUJARAT BIO ORGANICS</span>
       <h2>ખેડૂતો સાથે field-level અનુભવ પર બનેલો <span class="gr">Program</span></h2>
     </div>
+    <!-- 27 Dec 2026: farmer count, product count and video count removed until the owner confirms the numbers -->
     <div class="pgrid">
-      <div class="pstat"><strong>15,000+</strong><span>શેરડી ખેડૂતો (company-provided)</span></div>
       <div class="pstat"><strong>20+</strong><span>વર્ષનો field experience</span></div>
-      <div class="pstat"><strong>42+</strong><span>Products</span></div>
-      <div class="pstat"><strong>3000+</strong><span>Farmer Video Testimonials</span></div>
     </div>
-    <p class="note center">ઉપરના business / farmer-count આંકડા company-provided information પર આધારિત છે.</p>
   </div>
 </section>
 
@@ -908,10 +905,11 @@ var VIDEOS = {
 var PLAY_SVG = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
 
 /* ---- WhatsApp links with prefilled Gujarati text ---- */
-function waUrl(text){ return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text); }
+/* every WhatsApp message carries the same structured line (stage, acres, village) and a source tag (27 Dec 2026) */
+function waUrl(text, stage){ return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text + '\nSUGARCANE, stage: ' + (stage || '___') + ', acres: ___, village/district: ___\nsource=ganna.in' + location.pathname); }
 document.querySelectorAll('[data-wa]').forEach(function(a){ a.href = waUrl(a.getAttribute('data-wa')); });
 document.querySelectorAll('[data-stage]').forEach(function(a){
-  a.href = waUrl('નમસ્તે, મારી શેરડી: ' + a.getAttribute('data-stage') + '. મારે Immunity Program જાણવો છે.');
+  a.href = waUrl('નમસ્તે, મારી શેરડી: ' + a.getAttribute('data-stage') + '. મારે Immunity Program જાણવો છે.', a.getAttribute('data-stage'));
 });
 
 /* ---- Videos: click-to-play (fast page), MP4 or YouTube ---- */
